@@ -1,50 +1,43 @@
 # 2026 Homelab Year in Review
 
-Reviewed December 6, 2026. This is a year-to-date summary.
+Reviewed December 6, 2026. This is a year-to-date review.
 
-The lab started with Windows infrastructure practice and grew into a small environment I actively operate. Hyper-V hosts the Windows and Linux lab workloads, Debian provides shared storage, and a container host runs media and photo services. The most useful work was learning to verify changes and recover services, then documenting the steps so I could repeat them.
+At the beginning of the year I was figuring out what I could build with hardware I already owned. I inventoried the machines and spare drives, started practicing Windows Server on Hyper-V, and kept looking for projects that would make the lab more useful to me. By December, an old laptop was serving files and receiving backups, a mini PC was running services I used regularly, and my gaming handheld had gone from Windows to Linux. The lab gave me work I could build, use, troubleshoot and improve throughout the year.
 
-## What I built and verified
+## From a barely usable laptop to a Debian server
 
-| Area | Result |
-| --- | --- |
-| Windows administration | Built a Windows Server domain on an isolated Hyper-V network. Verified domain controller services, DNS, a Windows 11 domain join, and the client secure channel. |
-| Linux and storage | Set up Debian file sharing and persistent removable storage. Verified that storage remounted and file sharing worked after reboot. |
-| PostgreSQL recovery | Automated validated dumps and off-host replication. Restored a replicated archive to an isolated database and verified approximately 700 records. |
-| Monitoring and operations | Built a FastAPI and PostgreSQL dashboard with host telemetry, service navigation, and incident history. Added scheduled checks and recorded recovery outcomes. |
-| Media services | Used Jellyfin and ErsatzTV for the local library and a channel guide. Built a remote-friendly Fire TV grid with direct shortcuts between the custom and stock screens. |
-| Documentation and rollback | Published an internal MkDocs site and kept dated runbooks and incident reports. Retained a bootable fallback during a handheld Linux upgrade. |
+I got the old laptop back to a workable keyboard-and-mouse setup, installed Debian, and set it up so I could administer it with SSH and Cockpit. Its existing hard drive and a spare USB drive provided roughly **1 TB of nominal storage** between them. I configured an ext4 mount by filesystem UUID, shared the storage through Samba, and verified that the USB mount and share were still accessible after reboot. That made the laptop a useful home for shared files, ROM copies and photo storage.
 
-## What changed for each machine
+I added 5 GHz Wi‑Fi using a USB adapter and worked through driver, NetworkManager and routing settings. Later disconnects gave me a reason to add a watchdog and use systemd and Bash to check the storage itself. The USB drive also became the off-host destination for PostgreSQL backups from the Ubuntu VM. I restored a replicated dump into an isolated database and verified approximately **700 records**. By early December, I hadn’t noticed a problem with the Debian server for over a month.
 
-**Debian storage server.** I brought an older laptop back into practical use and combined its existing hard drive with external USB storage for about **1 TB of nominal capacity**. Samba made the storage available across the lab. I used an ext4 filesystem and a UUID-based mount, then verified the share after a reboot. I added 5 GHz Wi-Fi, investigated later disconnects, and wrote a scheduled storage health check. The machine now hosts shared files and receives PostgreSQL backups from a separate Ubuntu VM.
+## The mini PC and the services I use
 
-**Windows mini PC.** Docker Desktop, Compose and Portainer became my tools for running and inspecting services I use regularly. Jellyfin and ErsatzTV give me on-demand playback and a channel guide through one client. Immich provides photo uploads and browsing, and RomM catalogs a shared game collection. RomM processed 104 entries across 12 platform folders using read-only SMB storage. Its library and metadata worked, while browser game requests returned HTTP 404. Separating the catalog from the original files avoided copying the collection onto the container host.
+The mini PC runs Docker workloads alongside Hyper-V. I used Compose and Portainer to manage services and learned to troubleshoot port bindings, persistent volumes, and networked storage as the stack grew.
 
-**Ubuntu VM.** I built a FastAPI and PostgreSQL application behind Nginx, then expanded it from a telemetry dashboard to a service directory and incident history. Hyper-V kept the server separate from the Windows host’s daily workloads. I used SSH, Bash, Python and systemd to administer it and schedule operations, and MkDocs to publish the procedures. Testing a backup restore on an isolated database checked whether that process could actually recover data.
+- **Jellyfin and ErsatzTV** give me both a media library and a scheduled channel guide. The [Fire TV project](fire-tv-dashboard.md) put both daily workflows within easy reach of the remote.
+- **Immich** lets me upload and browse photos using storage supplied by the Debian host. I tested a database restore. An independent recovery of the originals is still on the list.
+- **RomM** catalogs my backed-up ROM files over a read-only share, with MariaDB and Valkey running alongside the app. It processed **104 entries across 12 platform folders** without duplicating the media onto the mini PC. The catalog and metadata work. Browser playback returned HTTP 404 and remains a follow-up.
+- **Uptime Kuma** gives me service checks and receives storage status from the Debian host. The mini PC’s local apps were stable for several weeks by early December. The last local app failure I remember was Immich in early November. Intermittent Tailscale access was a separate remote-access issue.
 
-**Bazzite handheld.** I used an Ally X as a daily-use Linux test machine, from remote SSH access and Steam Gaming Mode to EmuDeck, controller behavior and plugin configuration. I kept a bootable fallback through an OS upgrade, restored joystick lighting with an alternate plugin, and recorded where ROM detection, controller input and compatibility trials broke down. These gave me more practice with reversible changes and per-application verification.
+## Ubuntu and Hyper-V gave me an application to own
 
-## Skills I can apply to infrastructure work
+I used Hyper-V to run Ubuntu Server without dedicating another physical machine to compute. On that VM I developed a dashboard with JavaScript, Nginx, FastAPI, Python and PostgreSQL. I built out telemetry, inventory, maintenance and incident history, then made the dashboard easier to use with a service directory and a redesigned interface. I used systemd to run services and scheduled checks, SSH to administer the hosts, and MkDocs and Git to make the procedures repeatable.
 
-- **Host and VM administration:** Hyper-V provisioning and networking, isolated Active Directory and DNS, Debian and Ubuntu services, SSH, and Linux storage.
-- **Container and application support:** Compose, Portainer, SMB-backed storage, Nginx, FastAPI, and tracing failures across host, network, application, and database layers.
-- **Automation and verification:** PowerShell for media organization and remote administration workflows, Bash and systemd for jobs, Python and PostgreSQL for monitoring, and Git and MkDocs for documenting repeatable work.
+I also built a separate Windows Server and Windows 11 lab on an isolated Hyper-V network. I promoted a domain controller, verified AD and DNS services, joined the client, and checked its secure channel. That gave me a Windows infrastructure project alongside the Linux application and backup work.
 
-## Reliability in daily use
+## Replacing Windows on the Ally X
 
-By early December, I hadn’t noticed an issue with the Debian file server in over a month. The mini PC’s apps had also been steady for several weeks. The last local app failure I remember was Immich in early November. I tracked intermittent Tailscale access separately because it affected reaching services remotely.
+I didn’t enjoy Windows as the interface for a gaming handheld. In late June I wiped it from my 2024 ROG Ally X and installed Bazzite. Steam Gaming Mode gave me a controller-first experience, with a desktop available when I wanted to configure or troubleshoot something.
 
-## Timeline
+I set up EmuDeck, ROM and BIOS paths, and Steam ROM Manager. I used SSH from PowerShell, tried Decky plugins and appearance options, worked through controller and launcher behavior, adjusted handheld power settings, and experimented with Proton and game-specific graphics settings. The ROMs I keep on the Debian server also feed the RomM catalog on the mini PC. Automated emulator-save sync remains a separate project.
 
-- **Early 2026:** Practiced Hyper-V and Windows Server administration. The more detailed runbooks start in October.
-- **October:** Established the core Linux, storage and container services. Tested database recovery, published the internal documentation, and investigated Wi-Fi and media upload incidents.
-- **November:** Deployed the updated operations dashboard, added isolated Active Directory infrastructure, and verified cellular access to selected services through Tailscale.
-- **December 1–6:** Documented the handheld Linux upgrade and rollback, continued per-game validation, and completed the Fire TV dashboard and its operational notes.
+The handheld also gave me practice managing changes. I rolled back when a Bazzite update affected Wi-Fi settings, button behavior and power controls, then kept the known-good deployment pinned while moving to a later release. When joystick lighting stopped working as expected, I restored the effect I use with Colores. Some recompilation launcher tests still had ROM detection, controller, or latency problems. Keeping track of what failed helped me decide what was worth keeping on the device.
 
-## What remains open
+## Skills I’m taking forward
 
-The next steps are end-to-end client DNS and internal HTTPS validation, a scoped Group Policy test, a controlled outage test for recovery automation, and a complete independent photo recovery exercise. The Fire TV layout is in daily use while I monitor startup and wake behavior.
+I’ve spent years troubleshooting enterprise application escalations. The homelab let me own more of the environment behind those issues: administering Linux over SSH, provisioning VMs, working with AD and DNS, managing containers with Compose and Portainer, writing Bash and PowerShell, and developing with Python, SQL, FastAPI and JavaScript. The work I’m most comfortable explaining in an infrastructure interview is the work I had to make repeatable: getting a repurposed machine onto the network, making apps work across hosts, and restoring data when a backup mattered.
+
+The next practical checks are client DNS and internal HTTPS, an applied Group Policy test, a controlled watchdog recovery, and a full Immich recovery exercise that includes the photo originals.
 
 ## Project details
 
