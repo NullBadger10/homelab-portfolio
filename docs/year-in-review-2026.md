@@ -31,6 +31,10 @@ The lab started with Windows infrastructure practice and grew into a small envir
 - **Container and application support:** Compose, Portainer, SMB-backed storage, Nginx, FastAPI, and tracing failures across host, network, application, and database layers.
 - **Automation and verification:** PowerShell for media organization and remote administration workflows, Bash and systemd for jobs, Python and PostgreSQL for monitoring, and Git and MkDocs for documenting repeatable work.
 
+## Reliability in daily use
+
+By early December, I hadn’t noticed an issue with the Debian file server in over a month. The mini PC’s apps had also been steady for several weeks. The last local app failure I remember was Immich in early November. I tracked intermittent Tailscale access separately because it affected reaching services remotely.
+
 ## Timeline
 
 - **Early 2026:** Practiced Hyper-V and Windows Server administration. The more detailed runbooks start in October.
