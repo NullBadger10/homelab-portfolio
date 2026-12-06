@@ -95,6 +95,8 @@ Linux administration, Windows, Hyper-V, Docker, PostgreSQL, Bash, PowerShell, Py
 
 ## Documentation
 
+- [2026 Homelab Year in Review](docs/year-in-review-2026.md)
+
 - [Infrastructure Architecture](docs/architecture.md)
 - [Automated Incident Monitoring](docs/incident-monitoring.md)
 - [PostgreSQL Backup and Recovery](docs/backup-and-recovery.md)
