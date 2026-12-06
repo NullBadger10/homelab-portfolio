@@ -15,6 +15,22 @@ The lab started with Windows infrastructure practice and grew into a small envir
 | Media services | Used Jellyfin and ErsatzTV for the local library and a channel guide. Built a remote-friendly Fire TV grid with direct shortcuts between the custom and stock screens. |
 | Documentation and rollback | Published an internal MkDocs site and kept dated runbooks and incident reports. Retained a bootable fallback during a handheld Linux upgrade. |
 
+## What changed for each machine
+
+**Debian storage server.** I brought an older laptop back into practical use and combined its existing hard drive with external USB storage for about **1 TB of nominal capacity**. Samba made the storage available across the lab. I used an ext4 filesystem and a UUID-based mount, then verified the share after a reboot. I added 5 GHz Wi-Fi, investigated later disconnects, and wrote a scheduled storage health check. The machine now hosts shared files and receives PostgreSQL backups from a separate Ubuntu VM.
+
+**Windows mini PC.** Docker Desktop, Compose and Portainer became my tools for running and inspecting services I use regularly. Jellyfin and ErsatzTV give me on-demand playback and a channel guide through one client. Immich provides photo uploads and browsing, and RomM catalogs a shared game collection. RomM processed 104 entries across 12 platform folders using read-only SMB storage. Its library and metadata worked, while browser game requests returned HTTP 404. Separating the catalog from the original files avoided copying the collection onto the container host.
+
+**Ubuntu VM.** I built a FastAPI and PostgreSQL application behind Nginx, then expanded it from a telemetry dashboard to a service directory and incident history. Hyper-V kept the server separate from the Windows host’s daily workloads. I used SSH, Bash, Python and systemd to administer it and schedule operations, and MkDocs to publish the procedures. Testing a backup restore on an isolated database checked whether that process could actually recover data.
+
+**Bazzite handheld.** I used an Ally X as a daily-use Linux test machine, from remote SSH access and Steam Gaming Mode to EmuDeck, controller behavior and plugin configuration. I kept a bootable fallback through an OS upgrade, restored joystick lighting with an alternate plugin, and recorded where ROM detection, controller input and compatibility trials broke down. These gave me more practice with reversible changes and per-application verification.
+
+## Skills I can apply to infrastructure work
+
+- **Host and VM administration:** Hyper-V provisioning and networking, isolated Active Directory and DNS, Debian and Ubuntu services, SSH, and Linux storage.
+- **Container and application support:** Compose, Portainer, SMB-backed storage, Nginx, FastAPI, and tracing failures across host, network, application, and database layers.
+- **Automation and verification:** PowerShell for media organization and remote administration workflows, Bash and systemd for jobs, Python and PostgreSQL for monitoring, and Git and MkDocs for documenting repeatable work.
+
 ## Timeline
 
 - **Early 2026:** Practiced Hyper-V and Windows Server administration. The more detailed runbooks start in October.
