@@ -79,6 +79,12 @@ Developed a PowerShell workflow for organizing a television library.
 
 Configured persistent storage, cross-platform file sharing, and automated health checks using Samba, ext4, Bash, systemd, and Uptime Kuma.
 
+### Fire TV Media Dashboard
+
+Configured an ad-free Fire TV launcher for frequently used media apps, with Jellyfin as the playback client for an ErsatzTV channel lineup. Used ADB and Android activity logs to diagnose launcher handoffs and added a grid shortcut back to the stock interface.
+
+[Fire TV dashboard case study](docs/fire-tv-dashboard.md)
+
 ### Self-Hosted Documentation Portal
 
 Built a documentation portal using MkDocs Material and Nginx, integrated with the infrastructure dashboard.
