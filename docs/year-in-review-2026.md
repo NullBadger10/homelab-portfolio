@@ -33,11 +33,23 @@ I set up EmuDeck, ROM and BIOS paths, and Steam ROM Manager. I used SSH from Pow
 
 The handheld also gave me practice managing changes. I rolled back when a Bazzite update affected Wi-Fi settings, button behavior and power controls, then kept the known-good deployment pinned while moving to a later release. When joystick lighting stopped working as expected, I restored the effect I use with Colores. Some recompilation launcher tests still had ROM detection, controller, or latency problems. Keeping track of what failed helped me decide what was worth keeping on the device.
 
+## From Command Prompt to cross-platform terminal work
+
+I started with individual commands on Windows. PowerShell became where I organized files, moved data between systems, connected over SSH, and started making changes I could repeat. Switching between a local Windows shell, remote Bash, and an ADB session taught me to check the machine, shell, and path before I ran a command. That habit mattered when setting up VMs, working with container mounts, and deploying documentation.
+
+I learned to pick a command for the question I needed to answer. I used `dig` and `Resolve-DnsName` to compare server-side DNS results with Windows client behavior, `ip` and `nmcli` to inspect networking, and `findmnt` and `df` to check storage. I used `systemctl` and `journalctl` to inspect Linux services and `curl` to validate a deploy from the client side. I edited configuration with shell tools and small Python scripts, then reviewed the changes with Git.
+
+## What the three Linux systems taught me
+
+- **Debian:** I went from getting a laptop usable at the keyboard to managing it remotely as a file and backup server. I learned to diagnose the difference between a host responding, a share showing up, and a client having permission to use it.
+- **Ubuntu:** I learned to operate an application stack I’d built. I deployed the dashboard, traced requests through Nginx and FastAPI, worked with PostgreSQL, scheduled monitoring and backups, and published the docs.
+- **Bazzite:** I worked with Linux as a daily driver. Coming from Windows, I configured Steam Gaming Mode, ROM and BIOS paths, emulators, and plugins. I also learned to inspect atomic deployments and roll back when an update interfered with the handheld’s controls and settings.
+
 ## Skills I’m taking forward
 
-I’ve spent years troubleshooting enterprise application escalations. The homelab let me own more of the environment behind those issues: administering Linux over SSH, provisioning VMs, working with AD and DNS, managing containers with Compose and Portainer, writing Bash and PowerShell, and developing with Python, SQL, FastAPI and JavaScript. The work I’m most comfortable explaining in an infrastructure interview is the work I had to make repeatable: getting a repurposed machine onto the network, making apps work across hosts, and restoring data when a backup mattered.
+I’d spent years troubleshooting enterprise application escalations. This work gave me more direct practice provisioning Hyper-V guests, running Windows and Linux services, managing Compose stacks, writing PowerShell and Bash automation, and developing with Python, SQL, FastAPI, and JavaScript. A few examples pull those skills together: I verified a Windows client’s secure channel after a domain join, traced RomM’s browser-playback failure beyond the storage layer, and recovered roughly 700 PostgreSQL records from an off-host backup.
 
-The next practical checks are client DNS and internal HTTPS, an applied Group Policy test, a controlled watchdog recovery, and a full Immich recovery exercise that includes the photo originals.
+I’m more comfortable taking a service through deployment, troubleshooting, verification, and recovery. The next practical checks are end-to-end client DNS and internal HTTPS, a scoped Group Policy test, a controlled watchdog recovery, and independent recovery of the Immich photo originals.
 
 ## Project details
 
