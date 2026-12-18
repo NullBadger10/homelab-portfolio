@@ -74,6 +74,8 @@ A reboot exposed a gap in the original test plan. The worker could deduplicate i
 
 I verified that the monitoring account could inspect persistent success timestamps. The next test is to compare them with scheduled runs before and after reboot, then verify that a failed transfer still produces an incident. [Read the investigation](maintenance-and-recovery.md#reconstructing-the-backup-timeline).
 
+The next observed monitoring run completed successfully and applied healthy transitions for all six checks. That verified the recovery path during that session. A reboot before the next scheduled backup remains the test for persistence.
+
 ## Scope and next improvements
 
 The first phase monitors local backup freshness and service results. It **does not independently validate the newest off-host backup file** on every cycle, and service success alone is not proof of restorable data. Future work includes direct replica integrity checks, periodic restore drills, archived application-database backup freshness, broader host/service coverage and improved access controls before any external exposure.
