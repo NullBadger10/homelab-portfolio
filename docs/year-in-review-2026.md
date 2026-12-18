@@ -1,6 +1,6 @@
 # 2026 Homelab Year in Review
 
-Reviewed December 6, 2026. This is a year-to-date review.
+Reviewed December 18, 2026. This is a year-to-date review.
 
 At the beginning of the year I was figuring out what I could build with hardware I already owned. I inventoried the machines and spare drives, started practicing Windows Server on Hyper-V, and kept looking for projects that would make the lab more useful to me. By December, an old laptop was serving files and receiving backups, a mini PC was running services I used regularly, and my gaming handheld had gone from Windows to Linux. The lab gave me work I could build, use, troubleshoot and improve throughout the year.
 
@@ -15,7 +15,7 @@ I added 5 GHz Wi‑Fi using a USB adapter and worked through driver, NetworkMana
 The mini PC runs Docker workloads alongside Hyper-V. I used Compose and Portainer to manage services and learned to troubleshoot port bindings, persistent volumes, and networked storage as the stack grew.
 
 - **Jellyfin and ErsatzTV** give me both a media library and a scheduled channel guide. The [Fire TV project](fire-tv-dashboard.md) put both daily workflows within easy reach of the remote.
-- **Immich** lets me upload and browse photos using storage supplied by the Debian host. I tested a database restore. An independent recovery of the originals is still on the list.
+- **Immich** lets me upload and browse photos using storage supplied by the Debian host. I tested a database restore and later restored Immich v4 into a new PostgreSQL 18.7 volume. The application returned online; independent recovery of the originals and additional client validation remain on the list.
 - **RomM** catalogs my backed-up ROM files over a read-only share, with MariaDB and Valkey running alongside the app. It processed **104 entries across 12 platform folders** without duplicating the media onto the mini PC. The catalog and metadata work. Browser playback returned HTTP 404 and remains a follow-up.
 - **Uptime Kuma** gives me service checks and receives storage status from the Debian host. The mini PC’s local apps were stable for several weeks by early December. The last local app failure I remember was Immich in early November. Intermittent Tailscale access was a separate remote-access issue.
 
@@ -50,6 +50,8 @@ I learned to pick a command for the question I needed to answer. I used `dig` an
 I recovered 87 GiB by moving a library and verifying a download before retiring its old path. A week later, a reboot left the new disk unavailable while file sharing still answered. That changed how I check recovery. I now look for the intended disk, a usable file and a working client before closing an incident.
 
 The same maintenance window exposed a gap in my PostgreSQL monitoring. I could reconstruct successful transfers from the journal even when the worker had lost its runtime timestamps. [The recovery case study](maintenance-and-recovery.md) covers both investigations and the tests still open.
+
+I also standardized both active PostgreSQL instances on 18.7 through a staged application upgrade and a logical restore to a fresh volume. I preserved the old database and scheduled a retirement review with systemd, rather than automatically deleting it. [Migration case study](immich-database-migration.md).
 
 ## Skills I’m taking forward
 

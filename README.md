@@ -10,6 +10,8 @@ I use this environment to build useful services, troubleshoot infrastructure pro
 
 A maintenance window exposed two problems that looked related. A USB disk disappeared during startup, and the monitoring service lost the timestamps it used to judge earlier backup runs. I traced the scheduled jobs in the journal, checked the replica and tested two kernels before recovering the storage.
 
+The December 18 application and database migration also standardized both active PostgreSQL instances on 18.7 while retaining the retired database volume for recovery. [Read the migration case study](docs/immich-database-migration.md).
+
 ## Infrastructure
 
 | Component | Technologies | Purpose |
@@ -69,7 +71,9 @@ Deployed Immich for self-hosted photo and video management using Docker and Debi
 - Automated transfer of database backup archives
 - Mobile photo and video backup workflow
 
-**Limitation:** A complete independent recovery has not yet been validated.
+- Upgraded the application and restored its database into a fresh PostgreSQL 18 volume; verified online UI and vector extension versions.
+
+**Limitation:** Independent media recovery and post-restore client verification remain open. [Migration case study](docs/immich-database-migration.md).
 
 ### PowerShell TV Library Organizer
 
@@ -116,6 +120,7 @@ Linux administration, Windows, Hyper-V, Docker, PostgreSQL, Bash, PowerShell, Py
 - [Infrastructure Architecture](docs/architecture.md)
 - [Automated Incident Monitoring](docs/incident-monitoring.md)
 - [PostgreSQL Backup and Recovery](docs/backup-and-recovery.md)
+- [Application and PostgreSQL Migration](docs/immich-database-migration.md)
 
 ## Engineering Approach
 

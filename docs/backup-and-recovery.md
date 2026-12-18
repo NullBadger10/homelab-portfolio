@@ -24,6 +24,10 @@ I matched three scheduled backups to successful replication jobs in the journal 
 
 [Read the storage incident and monitoring follow-up](maintenance-and-recovery.md).
 
+## Application database recovery exercise
+
+On December 18 I restored a verified Immich v4 database dump from PostgreSQL 14 into a new PostgreSQL 18.7 volume and observed the application return online with upgraded vector extensions. The original database volume remained available for rollback. This is a separate recovery exercise from the earlier ~700-record isolated infrastructure database restore. Independent media recovery, sample linked-original validation and verification of the new scheduled backups remain open. [Migration case study](immich-database-migration.md).
+
 ## Technologies
 
 - PostgreSQL pg_dump and pg_restore

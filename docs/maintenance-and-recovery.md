@@ -37,4 +37,8 @@ After updating Docker Desktop I checked the engine, both previously running virt
 
 The first Jellyfin check showed a healthy container still running the previous build. I redeployed the stack and checked the binary version, server identity and watched media directories. I also recreated the configuration archives with Linux tooling after a Windows archive check failed. Both new archives could be listed successfully. An isolated application restore and client playback test remain separate checks.
 
+## An application and database migration
+
+On December 18 I upgraded Immich to v4, verified compressed backup copies and moved its retired PostgreSQL 14 database to a new PostgreSQL 18.7 volume through the application's recovery workflow. The application returned online and the new vector extensions were verified. I retained the old volume and scheduled a maintenance review instead of deleting it immediately. The upcoming timer activation and SQL rollback test passed; end-to-end client verification, actual scheduled delivery and independent photo recovery remain open. [Read the migration case study](immich-database-migration.md).
+
 [Architecture](architecture.md) · [Portfolio](../README.md)

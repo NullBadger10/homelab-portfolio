@@ -76,6 +76,10 @@ I verified that the monitoring account could inspect persistent success timestam
 
 The next observed monitoring run completed successfully and applied healthy transitions for all six checks. That verified the recovery path during that session. A reboot before the next scheduled backup remains the test for persistence.
 
+## Scheduled maintenance pilot
+
+In December I added a persistent systemd calendar timer to insert an explicitly labeled maintenance warning after a database migration stabilization period. The SQL was tested inside a rolled-back transaction and the next activation was verified. It reuses the incident model for now, does not automatically delete anything, and scheduled delivery and dashboard presentation are not yet tested. A dedicated maintenance task model and notification channel remain future work. [Change management case study](immich-database-migration.md).
+
 ## Scope and next improvements
 
 The first phase monitors local backup freshness and service results. It **does not independently validate the newest off-host backup file** on every cycle, and service success alone is not proof of restorable data. Future work includes direct replica integrity checks, periodic restore drills, archived application-database backup freshness, broader host/service coverage and improved access controls before any external exposure.
