@@ -15,3 +15,8 @@ ADB initially reached the device but returned an authorization error. I restored
 The remote’s Home button sometimes displayed the stock launcher before the redirect completed. Android activity logs showed both delayed handoffs and attempts that stayed on the stock screen. I tested a separate redirect utility, then removed it when its double-press and long-press shortcuts proved inconsistent. The final setup uses the original launcher’s redirect and direct navigation shortcuts in both directions.
 
 The final layout is in daily use. I’ll continue monitoring startup, single-press Home from a streaming app, and return from idle.
+
+
+## Playback checks after server maintenance
+
+Four virtual channels played in earlier Fire TV tests. After the December server upgrade, the remaining client test covers guide visibility and playback across the five-channel lineup. I track that separately from launcher behavior and server health. [Maintenance results](maintenance-and-recovery.md)

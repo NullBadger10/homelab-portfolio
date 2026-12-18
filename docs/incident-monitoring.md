@@ -68,6 +68,12 @@ The tests demonstrate the incident lifecycle and deployment behavior in the test
 - **Use least privilege:** The web-facing API needs to read incidents, not modify their state.
 - **Test safely:** Temporary tables allowed lifecycle testing without manufacturing production outages.
 
+## December follow-up
+
+A reboot exposed a gap in the original test plan. The worker could deduplicate incidents correctly while the evidence feeding a check was incomplete. The system journal retained successful backup and transfer records even though the service exit timestamps were blank.
+
+I verified that the monitoring account could inspect persistent success timestamps. The next test is to compare them with scheduled runs before and after reboot, then verify that a failed transfer still produces an incident. [Read the investigation](maintenance-and-recovery.md#reconstructing-the-backup-timeline).
+
 ## Scope and next improvements
 
 The first phase monitors local backup freshness and service results. It **does not independently validate the newest off-host backup file** on every cycle, and service success alone is not proof of restorable data. Future work includes direct replica integrity checks, periodic restore drills, archived application-database backup freshness, broader host/service coverage and improved access controls before any external exposure.

@@ -4,6 +4,12 @@ A multi-device homelab built to develop practical skills in systems administrati
 
 I use this environment to build useful services, troubleshoot infrastructure problems, automate repetitive tasks, and validate recovery procedures.
 
+## December 2026 field notes
+
+[How I diagnosed backup alerts after a reboot](docs/maintenance-and-recovery.md) · [Monitoring design](docs/incident-monitoring.md) · [Year in review](docs/year-in-review-2026.md)
+
+A maintenance window exposed two problems that looked related. A USB disk disappeared during startup, and the monitoring service lost the timestamps it used to judge earlier backup runs. I traced the scheduled jobs in the journal, checked the replica and tested two kernels before recovering the storage.
+
 ## Infrastructure
 
 | Component | Technologies | Purpose |
@@ -88,6 +94,16 @@ Configured an ad-free Fire TV launcher for frequently used media apps, with Jell
 ### Self-Hosted Documentation Portal
 
 Built a documentation portal using MkDocs Material and Nginx, integrated with the infrastructure dashboard.
+
+### Windows administration and remote access
+
+I built a private Hyper-V network, promoted a Windows Server 2025 domain controller and joined a Windows 11 client. I verified DNS and directory services, domain shares and the machine secure channel. A regular domain-user session and a scoped Group Policy test remain on the checklist.
+
+I also tested the dashboard and photo application over a private overlay from a phone on cellular. The internal DNS pilot still needs a successful workstation query before I change client resolvers.
+
+### Moving a live library
+
+I moved 150 files between two storage devices, checked their contents with a checksum comparison and verified a download while the old path was unavailable. Removing the old copy recovered 87 GiB. [Storage and recovery decisions](docs/maintenance-and-recovery.md#moving-a-library-with-a-fallback)
 
 ## Technical Skills
 

@@ -45,6 +45,12 @@ I learned to pick a command for the question I needed to answer. I used `dig` an
 - **Ubuntu:** I learned to operate an application stack I’d built. I deployed the dashboard, traced requests through Nginx and FastAPI, worked with PostgreSQL, scheduled monitoring and backups, and published the docs.
 - **Bazzite:** I worked with Linux as a daily driver. Coming from Windows, I configured Steam Gaming Mode, ROM and BIOS paths, emulators, and plugins. I also learned to inspect atomic deployments and roll back when an update interfered with the handheld’s controls and settings.
 
+## What changed during December maintenance
+
+I recovered 87 GiB by moving a library and verifying a download before retiring its old path. A week later, a reboot left the new disk unavailable while file sharing still answered. That changed how I check recovery. I now look for the intended disk, a usable file and a working client before closing an incident.
+
+The same maintenance window exposed a gap in my PostgreSQL monitoring. I could reconstruct successful transfers from the journal even when the worker had lost its runtime timestamps. [The recovery case study](maintenance-and-recovery.md) covers both investigations and the tests still open.
+
 ## Skills I’m taking forward
 
 I’d spent years troubleshooting enterprise application escalations. This work gave me more direct practice provisioning Hyper-V guests, running Windows and Linux services, managing Compose stacks, writing PowerShell and Bash automation, and developing with Python, SQL, FastAPI, and JavaScript. A few examples pull those skills together: I verified a Windows client’s secure channel after a domain join, traced RomM’s browser-playback failure beyond the storage layer, and recovered roughly 700 PostgreSQL records from an off-host backup.

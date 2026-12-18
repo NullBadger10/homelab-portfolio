@@ -4,28 +4,16 @@
 
 The homelab combines Windows virtualization, an Ubuntu application server, and Debian network storage.
 
-```text
-Windows Virtualization Host
-|
-|-- Docker Applications
-|   |-- Immich
-|   |-- Jellyfin
-|   |-- Portainer
-|   `-- Uptime Kuma
-|
-`-- Ubuntu Server VM
-    |-- Nginx
-    |-- FastAPI Dashboard
-    |-- PostgreSQL
-    `-- Automated Database Backups
-                 |
-                 | SSH / rsync
-                 v
-         Debian Storage Server
-         |-- Samba Shares
-         |-- Media Storage
-         |-- Immich Originals
-         `-- Off-Host Backups
+```mermaid
+flowchart TD
+    Host["Windows virtualization host"] --> Apps["Docker applications"]
+    Host --> VM["Ubuntu application server"]
+    Host --> Lab["Isolated Windows domain lab"]
+    Apps -->|Shared files| Debian["Debian file server"]
+    VM -->|Database replication| Debian
+    Debian --> HDD["Photo originals and local archives"]
+    Debian --> USB["Backup replicas and live library"]
+    Apps --> Media["Read-only media on host storage"]
 ```
 
 ## Technical Design
@@ -39,6 +27,8 @@ Windows Virtualization Host
 - systemd manages Linux services and automated tasks.
 
 ## Operational Considerations
+
+The Windows host runs both the dashboard VM and the container monitor. An outage of that host can remove both views at once. On Debian, separate disks protect against some storage failures while sharing the laptop and network. [December recovery case study](maintenance-and-recovery.md)
 
 Application availability, data durability, and disaster recovery are separate concerns.
 
