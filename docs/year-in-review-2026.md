@@ -31,7 +31,7 @@ I didn’t enjoy Windows as the interface for a gaming handheld. In late June I 
 
 I set up EmuDeck, ROM and BIOS paths, and Steam ROM Manager. I used SSH from PowerShell, tried Decky plugins and appearance options, worked through controller and launcher behavior, adjusted handheld power settings, and experimented with Proton and game-specific graphics settings. The ROMs I keep on the Debian server also feed the RomM catalog on the mini PC. Automated emulator-save sync remains a separate project.
 
-The handheld also gave me practice managing changes. I rolled back when a Bazzite update affected Wi-Fi settings, button behavior and power controls, then kept the known-good deployment pinned while moving to a later release. When joystick lighting stopped working as expected, I restored the effect I use with Colores. Some recompilation launcher tests still had ROM detection, controller, or latency problems. Keeping track of what failed helped me decide what was worth keeping on the device.
+The handheld also gave me practice managing changes. I rolled back when a Bazzite update affected Wi-Fi settings, button behavior and power controls, then kept the known-good deployment pinned while moving to a later release. When joystick lighting stopped working as expected, I restored the effect I use with Colores. Earlier recompilation tests had ROM detection, controller, or latency problems. On December 18 I integrated five native ports and verified gameplay in Gaming Mode using upstream packages, checksums, launcher inspection and a targeted permission fix. Non-Steam streaming was tested but deferred due to input and display usability. [Client integration case study](linux-client-integration.md).
 
 ## From Command Prompt to cross-platform terminal work
 
@@ -52,6 +52,8 @@ I recovered 87 GiB by moving a library and verifying a download before retiring 
 The same maintenance window exposed a gap in my PostgreSQL monitoring. I could reconstruct successful transfers from the journal even when the worker had lost its runtime timestamps. [The recovery case study](maintenance-and-recovery.md) covers both investigations and the tests still open.
 
 I also standardized both active PostgreSQL instances on 18.7 through a staged application upgrade and a logical restore to a fresh volume. I preserved the old database and scheduled a retirement review with systemd, rather than automatically deleting it. [Migration case study](immich-database-migration.md).
+
+I standardized five OpenSSH aliases, including a jump-host route, and verified file transfers to two Linux targets. [Administration case study](linux-client-integration.md).
 
 ## Skills I’m taking forward
 

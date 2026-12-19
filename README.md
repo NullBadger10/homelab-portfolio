@@ -12,6 +12,8 @@ A maintenance window exposed two problems that looked related. A USB disk disapp
 
 The December 18 application and database migration also standardized both active PostgreSQL instances on 18.7 while retaining the retired database volume for recovery. [Read the migration case study](docs/immich-database-migration.md).
 
+The same day I standardized remote administration and integrated five native Linux applications on a handheld. [Cross-platform administration case study](docs/linux-client-integration.md).
+
 ## Infrastructure
 
 | Component | Technologies | Purpose |
@@ -121,6 +123,7 @@ Linux administration, Windows, Hyper-V, Docker, PostgreSQL, Bash, PowerShell, Py
 - [Automated Incident Monitoring](docs/incident-monitoring.md)
 - [PostgreSQL Backup and Recovery](docs/backup-and-recovery.md)
 - [Application and PostgreSQL Migration](docs/immich-database-migration.md)
+- [Cross-platform Administration and Linux Client Integration](docs/linux-client-integration.md)
 
 ## Engineering Approach
 
