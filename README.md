@@ -16,6 +16,21 @@ The December 18 application and database migration also standardized both active
 
 The same day I standardized remote administration and integrated five native Linux applications on a handheld. [Cross-platform administration case study](docs/linux-client-integration.md).
 
+## Current environment
+
+Three core systems provide virtualization, application services and storage. They are complemented by an isolated Windows domain lab and Linux client systems.
+
+| Verified milestone | Result |
+| --- | --- |
+| Database recovery | About 700 records restored from an off-host PostgreSQL backup in an isolated test |
+| Automated monitoring | Six conditions evaluated every five minutes with incident history |
+| Database lifecycle | Two independent active PostgreSQL instances at version 18.7; old database volume preserved after Immich restore |
+| Storage lifecycle | 150-file checksum comparison and successful application download before reclaiming 87 GiB |
+| Windows administration | Windows Server 2025 domain controller, domain-joined Windows 11 client and verified secure channel |
+| Change control | Git-managed documentation, explicit validation criteria and a scheduled maintenance review |
+
+[**Operations, service inventory and roadmap**](docs/operations-and-roadmap.md) · [Architecture](docs/architecture.md)
+
 ## Infrastructure
 
 | Component | Technologies | Purpose |
@@ -24,6 +39,7 @@ The same day I standardized remote administration and integrated five native Lin
 | Application server | Ubuntu Server, Nginx, FastAPI, PostgreSQL | Dashboard, API, database, and backup automation |
 | Storage server | Debian, Samba, ext4, SSH | Network storage and off-host backups |
 | Monitoring | Uptime Kuma, Python, Bash, systemd | Service health and infrastructure telemetry |
+| Identity lab | Windows Server 2025, Active Directory, DNS, Windows 11 | Isolated domain and client administration |
 
 ## Featured Projects
 
@@ -66,7 +82,7 @@ Extended the dashboard with an unattended Python monitoring service, PostgreSQL 
 
 [Monitoring architecture and verification](docs/incident-monitoring.md)
 
-### Immich Photo Cloud
+### Immich Photo Cloud and Database Lifecycle
 
 Deployed Immich for self-hosted photo and video management using Docker and Debian network storage.
 
@@ -75,9 +91,21 @@ Deployed Immich for self-hosted photo and video management using Docker and Debi
 - Automated transfer of database backup archives
 - Mobile photo and video backup workflow
 
-- Upgraded the application and restored its database into a fresh PostgreSQL 18 volume; verified online UI and vector extension versions.
+- Staged Immich 3.4.0 → 4.0.0 and PostgreSQL 14.19 → 18.7 separately, with two verified pre-change backups.
+- Restored into a fresh database volume; verified online UI and vector extension versions while retaining the prior volume for recovery.
+- Kept the dashboard database independent and standardized both active PostgreSQL instances on 18.7.
 
 **Limitation:** Independent media recovery and post-restore client verification remain open. [Migration case study](docs/immich-database-migration.md).
+
+### Scheduled Maintenance Automation
+
+Implemented a persistent systemd timer and one-shot service that inserts a duplicate-protected planned-maintenance warning into the existing Command Center PostgreSQL database. The initial use case tracks retirement of the old Immich database after stabilization and validation.
+
+- Verified next timer activation and tested the SQL insert in a rolled-back transaction.
+- Preserved manual approval and backup/restore checks before any destructive operation.
+- Actual timer execution, display and reboot persistence remain unverified.
+
+[Maintenance lifecycle and December 18 results](docs/december-18-accomplishments.md#2-extend-operations-with-scheduled-maintenance)
 
 ### PowerShell TV Library Organizer
 
@@ -91,7 +119,9 @@ Developed a PowerShell workflow for organizing a television library.
 
 ### Storage Administration and Monitoring
 
-Configured persistent storage, cross-platform file sharing, and automated health checks using Samba, ext4, Bash, systemd, and Uptime Kuma.
+Configured persistent storage, cross-platform file sharing, and automated health checks using Samba, ext4, Bash, systemd, and Uptime Kuma. Recovered missing external storage after testing kernel and power-cycle behavior, then checked the mounted filesystem and application access. Investigated backup alerts against journal history and persistent success indicators.
+
+[Maintenance and recovery case study](docs/maintenance-and-recovery.md)
 
 ### Fire TV Media Dashboard
 
@@ -113,6 +143,12 @@ I also tested the dashboard and photo application over a private overlay from a 
 
 I moved 150 files between two storage devices, checked their contents with a checksum comparison and verified a download while the old path was unavailable. Removing the old copy recovered 87 GiB. [Storage and recovery decisions](docs/maintenance-and-recovery.md#moving-a-library-with-a-fallback)
 
+### Cross-platform Remote Administration
+
+Standardized OpenSSH aliases including a jump-host path to an isolated guest, verified SCP file transfers, and used terminal and service diagnostics to integrate packaged native Linux applications on a client. The focus is repeatable administration and troubleshooting, not gaming performance.
+
+[Client integration case study](docs/linux-client-integration.md)
+
 ## Technical Skills
 
 Linux administration, Windows, Hyper-V, Docker, PostgreSQL, Bash, PowerShell, Python, FastAPI, Nginx, Samba, SSH, rsync, Git, monitoring, backup, and recovery.
@@ -120,12 +156,15 @@ Linux administration, Windows, Hyper-V, Docker, PostgreSQL, Bash, PowerShell, Py
 ## Documentation
 
 - [2026 Homelab Year in Review](docs/year-in-review-2026.md)
-
+- [December 18 Accomplishments](docs/december-18-accomplishments.md)
+- [Operations and Project Roadmap](docs/operations-and-roadmap.md)
 - [Infrastructure Architecture](docs/architecture.md)
 - [Automated Incident Monitoring](docs/incident-monitoring.md)
 - [PostgreSQL Backup and Recovery](docs/backup-and-recovery.md)
 - [Application and PostgreSQL Migration](docs/immich-database-migration.md)
 - [Cross-platform Administration and Linux Client Integration](docs/linux-client-integration.md)
+- [Maintenance and Recovery](docs/maintenance-and-recovery.md)
+- [Fire TV Media Dashboard](docs/fire-tv-dashboard.md)
 
 ## Engineering Approach
 

@@ -51,7 +51,9 @@ I recovered 87 GiB by moving a library and verifying a download before retiring 
 
 The same maintenance window exposed a gap in my PostgreSQL monitoring. I could reconstruct successful transfers from the journal even when the worker had lost its runtime timestamps. [The recovery case study](maintenance-and-recovery.md) covers both investigations and the tests still open.
 
-I also standardized both active PostgreSQL instances on 18.7 through a staged application upgrade and a logical restore to a fresh volume. I preserved the old database and scheduled a retirement review with systemd, rather than automatically deleting it. [Migration case study](immich-database-migration.md).
+On December 18, I addressed a legacy application database dependency identified during the security review. I created and validated two compressed backups with off-host copies, upgraded Immich from 3.4.0 to 4.0.0 and added a persistent cache, then restored the v4 backup into a new PostgreSQL 18.7 volume. I confirmed the application UI was online and queried the upgraded vector extensions. This standardized both independent database instances on 18.7 without merging them or replacing the photo originals. I preserved the old database so that retirement could be a separate approved change. [Migration case study](immich-database-migration.md).
+
+I also integrated a persistent systemd maintenance timer with the existing incident database. The next activation and a rolled-back SQL insert were verified; the warning is intended to prompt manual backup and recovery review, not automatically delete the retired database. [Maintenance lifecycle](december-18-accomplishments.md#2-extend-operations-with-scheduled-maintenance).
 
 I standardized five OpenSSH aliases, including a jump-host route, and verified file transfers to two Linux targets. [Administration case study](linux-client-integration.md).
 
@@ -64,6 +66,10 @@ I’d spent years troubleshooting enterprise application escalations. This work 
 I’m more comfortable taking a service through deployment, troubleshooting, verification, and recovery. The next practical checks are end-to-end client DNS and internal HTTPS, a scoped Group Policy test, a controlled watchdog recovery, and independent recovery of the Immich photo originals.
 
 ## Project details
+
+- [Operations, service inventory and roadmap](operations-and-roadmap.md)
+- [December 18 accomplishments](december-18-accomplishments.md)
+- [Application and database migration](immich-database-migration.md)
 
 - [PostgreSQL backup and recovery](backup-and-recovery.md)
 - [Monitoring and incident tracking](incident-monitoring.md)
