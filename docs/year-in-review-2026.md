@@ -55,6 +55,8 @@ I also standardized both active PostgreSQL instances on 18.7 through a staged ap
 
 I standardized five OpenSSH aliases, including a jump-host route, and verified file transfers to two Linux targets. [Administration case study](linux-client-integration.md).
 
+[Full December 18 accomplishments](december-18-accomplishments.md) — including detailed database upgrade evidence, both verified pre-change backups, persistent maintenance timer and client integration.
+
 ## Skills I’m taking forward
 
 I’d spent years troubleshooting enterprise application escalations. This work gave me more direct practice provisioning Hyper-V guests, running Windows and Linux services, managing Compose stacks, writing PowerShell and Bash automation, and developing with Python, SQL, FastAPI, and JavaScript. A few examples pull those skills together: I verified a Windows client’s secure channel after a domain join, traced RomM’s browser-playback failure beyond the storage layer, and recovered roughly 700 PostgreSQL records from an off-host backup.

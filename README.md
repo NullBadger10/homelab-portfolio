@@ -6,6 +6,8 @@ I use this environment to build useful services, troubleshoot infrastructure pro
 
 ## December 2026 field notes
 
+[**December 18 accomplishments**](docs/december-18-accomplishments.md) — full-day overview of the application/database migration, maintenance automation, remote administration and Linux client projects.
+
 [How I diagnosed backup alerts after a reboot](docs/maintenance-and-recovery.md) · [Monitoring design](docs/incident-monitoring.md) · [Year in review](docs/year-in-review-2026.md)
 
 A maintenance window exposed two problems that looked related. A USB disk disappeared during startup, and the monitoring service lost the timestamps it used to judge earlier backup runs. I traced the scheduled jobs in the journal, checked the replica and tested two kernels before recovering the storage.
